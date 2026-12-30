@@ -284,7 +284,8 @@ names the host.
    directory.
 3. **Boot that exact artifact in CI** and hit `/api/search`, the stylesheet, and a real
    sign-up. This catches a broken bundle before it can replace a working release.
-4. `rsync` it to `releases/<utc-stamp>-<sha>/`.
+4. Skip the rest if the live release already contains this commit: a slow build can finish
+   after a newer merge has deployed. Otherwise `rsync` it to `releases/<utc-stamp>-<sha>/`.
 5. `activate.sh` — a sweep for stray workers (`bin/pm2-strays.mjs`), then `migrate.sh`, then
    the atomic symlink swap, then `pm2 startOrReload --update-env`.
 6. Smoke check on the droplet; **on failure it rolls back automatically** and fails the job.
